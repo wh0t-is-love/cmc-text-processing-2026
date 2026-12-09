@@ -1,0 +1,96 @@
+== Ур.1: adapter=checkpoints/checkpoint-100
+/home/wil/labs/grpo_hw/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+=== trained: 100 стихов -> logs/eval_trained_l1.jsonl
+  reward     0.679
+  cov        1.000
+  rhythm     0.612
+  rhyme      0.182
+  line_len   0.552
+  diversity  1.000
+
+Примеры:
+----------------------------------------
+числа: 702, 3, 5, 568
+702
+3
+5
+568
+reward: 0.5587
+----------------------------------------
+числа: 4, 743, 568, 469
+4
+743
+568
+469
+reward: 0.5911
+----------------------------------------
+числа: 6, 836, 8, 575, 169, 954, 7
+6
+836
+8
+575
+169
+954
+7
+reward: 0.7125
+plots/training_curves.png
+plots/reward_components.png
+demo.ipynb создан
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/home/wil/labs/grpo_hw/venv/lib/python3.12/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/wil/labs/grpo_hw/venv/lib/python3.12/site-packages/nbclient/client.py", line 709, in async_execute
+    await self.async_execute_cell(
+  File "/home/wil/labs/grpo_hw/venv/lib/python3.12/site-packages/nbclient/client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "/home/wil/labs/grpo_hw/venv/lib/python3.12/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+import os, sys, json, torch
+BASE_MODEL = "Qwen/Qwen2.5-0.5B-Instruct"      # база до обучения
+ADAPTER     = 'checkpoints/checkpoint-100'
+sys.path.insert(0, os.path.dirname(os.path.abspath(".")))
+
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from num_poetry import analyze, SYSTEM_PROMPT, USER_TMPL
+
+torch.set_num_threads(os.cpu_count() or 8)
+
+tok = AutoTokenizer.from_pretrained(BASE_MODEL)
+base = AutoModelForCausalLM.from_pretrained(BASE_MODEL)
+
+model = base
+if ADAPTER and os.path.exists(ADAPTER):
+    from peft import PeftModel
+    model = PeftModel.from_pretrained(base, ADAPTER)
+print("Модель загружена" + (" (+ LoRA)" if model is not base else " (только база)"))
+------------------
+
+----- stderr -----
+/home/wil/labs/grpo_hw/venv/lib/python3.12/site-packages/tqdm/auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html
+  from .autonotebook import tqdm as notebook_tqdm
+------------------
+
+[31m---------------------------------------------------------------------------[39m
+[31mImportError[39m                               Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[1][39m[32m, line 7[39m
+[32m      3[39m ADAPTER     = [33m'checkpoints/checkpoint-100'[39m
+[32m      4[39m sys.path.insert([32m0[39m, os.path.dirname(os.path.abspath([33m"."[39m)))
+[32m      5[39m 
+[32m      6[39m [38;5;28;01mfrom[39;00m transformers [38;5;28;01mimport[39;00m AutoModelForCausalLM, AutoTokenizer
+[32m----> [39m[32m7[39m [38;5;28;01mfrom[39;00m num_poetry [38;5;28;01mimport[39;00m analyze, SYSTEM_PROMPT, USER_TMPL
+[32m      8[39m 
+[32m      9[39m torch.set_num_threads(os.cpu_count() [38;5;28;01mor[39;00m [32m8[39m)
+[32m     10[39m 
+
+[31mImportError[39m: cannot import name 'SYSTEM_PROMPT' from 'num_poetry' (/home/wil/labs/grpo_hw/num_poetry.py)
+

@@ -1,0 +1,33 @@
+[33m⚠️  Warning: 'huggingface-cli download' is deprecated. Use 'hf download' instead.[0m
+Fetching 18 files:   0%|          | 0/18 [00:00<?, ?it/s]Downloading 'model.safetensors' to '/home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/a18a44fad1d0b46ded15928144138cff1135d5cc8233bdd90be5f18822de09a7.incomplete'
+Downloading 'README.md' to '/home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/cb9a717ebcd784123f8bc5ea79b4ba0db4cf2f1d.incomplete'
+Downloading '.gitattributes' to '/home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/9465f3dee05702760cf48275b10a710eb23dfee3.incomplete'
+Downloading '1_Pooling/config.json' to '/home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/2a824fa43c359360ecddb16808b539c6be892fef.incomplete'
+Download complete. Moving file to /home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/cb9a717ebcd784123f8bc5ea79b4ba0db4cf2f1d
+Download complete. Moving file to /home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/2a824fa43c359360ecddb16808b539c6be892fef
+Download complete. Moving file to /home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/9465f3dee05702760cf48275b10a710eb23dfee3
+Downloading '.eval_results/ArguAna.yaml' to '/home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/342759bf5ad549b1f6ba3f41a0f8f59222993577.incomplete'
+Download complete. Moving file to /home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/342759bf5ad549b1f6ba3f41a0f8f59222993577
+Downloading 'onnx/sentencepiece.bpe.model' to '/home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865.incomplete'
+Downloading 'onnx/tokenizer.json' to '/home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626.incomplete'
+Downloading 'onnx/tokenizer_config.json' to '/home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/6de1940d16d38be9877bf7cc228c9377841b311f.incomplete'
+Downloading 'config.json' to '/home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/2b827c7eb80b3765ec6f465ab7cbfe173388c9dc.incomplete'
+Download complete. Moving file to /home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/6de1940d16d38be9877bf7cc228c9377841b311f
+Downloading 'onnx/config.json' to '/home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/6f4d460131679782c01697207140860df1bb3df4.incomplete'
+Download complete. Moving file to /home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/2b827c7eb80b3765ec6f465ab7cbfe173388c9dc
+Download complete. Moving file to /home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/6f4d460131679782c01697207140860df1bb3df4
+Downloading 'onnx/special_tokens_map.json' to '/home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/d5698132694f4f1bcff08fa7d937b1701812598e.incomplete'
+Downloading 'openvino/openvino_model.xml' to '/home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/9b0866dbe394c7741e78450b222cc416436de719.incomplete'
+Download complete. Moving file to /home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/d5698132694f4f1bcff08fa7d937b1701812598e
+Fetching 18 files:  44%|████▍     | 8/18 [00:00<00:01,  9.99it/s]Downloading 'sentence_bert_config.json' to '/home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/4eca68d85ecd3034cf4174d8a4033a75344ea62d.incomplete'
+Download complete. Moving file to /home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/4eca68d85ecd3034cf4174d8a4033a75344ea62d
+Download complete. Moving file to /home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/9b0866dbe394c7741e78450b222cc416436de719
+Downloading 'modules.json' to '/home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/ac2039abdf6ff023b27c919bb9675cfe378cb10f.incomplete'
+Download complete. Moving file to /home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/ac2039abdf6ff023b27c919bb9675cfe378cb10f
+Download complete. Moving file to /home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626
+Still waiting to acquire lock on /home/wil/.cache/huggingface/hub/.locks/models--intfloat--multilingual-e5-base/cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865.lock (elapsed: 10.0 seconds)
+Fetching 18 files:  83%|████████▎ | 15/18 [00:20<00:04,  1.33s/it]Still waiting to acquire lock on /home/wil/.cache/huggingface/hub/.locks/models--intfloat--multilingual-e5-base/cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865.lock (elapsed: 20.0 seconds)
+Still waiting to acquire lock on /home/wil/.cache/huggingface/hub/.locks/models--intfloat--multilingual-e5-base/cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865.lock (elapsed: 30.0 seconds)
+Still waiting to acquire lock on /home/wil/.cache/huggingface/hub/.locks/models--intfloat--multilingual-e5-base/cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865.lock (elapsed: 40.0 seconds)
+Download complete. Moving file to /home/wil/.cache/huggingface/hub/models--intfloat--multilingual-e5-base/blobs/cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865
+Fetching 18 files:  89%|████████▉ | 16/18 [00:47<00:05,  2.97s/it]

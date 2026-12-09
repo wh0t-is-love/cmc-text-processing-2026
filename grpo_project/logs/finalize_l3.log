@@ -1,0 +1,3 @@
+== Ур.3: adapter=checkpoints_topics/final
+/home/wil/labs/grpo_hw/venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(

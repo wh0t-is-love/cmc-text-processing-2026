@@ -1,0 +1,21 @@
+ДЗ №2 GRPO — полный архив проекта (9.12.2026)
+================================================
+Уровень 3 (основная сдача): submit_l3.zip — прилагается отдельным файлом
+Уровень 1 (fallback):      submit_l1.zip — прилагается отдельным файлом
+
+Здесь: весь код и история экспериментов
+- poem_text.py / poem_text_v1.py  — reward Ур.3 (v2 антишаблонная / v1 сданная)
+- num_poetry.py + test_num_poetry.py — reward Ур.1 (числовые стихи)
+- train_grpo.py / train_grpo_topics.py — обучение (Ур.1 / Ур.3)
+- make_data*.py, eval_*.py, plot_*.py, make_notebook*.py, finalize.sh
+- compare_l3_v2.py — сравнение base/v1/v2 (итоговая таблица из REPORT.md)
+- demo.ipynb / demo_topics.ipynb — исполненные ноутбуки
+- logs/ — Ур.1 + Ур.3 v1 (history: reward/длина/энтропия/KL; покомпонентные
+  reward-логи; eval до/после; run-логи с resume)
+- logs_v2/ — эксперимент v2 (150 шагов, div вылечен, рифма откатилась)
+- plots/, plots_topics/ — кривые обучения и компоненты награды
+- REPORT.md — отчёт с неудачными попытками и тюнингом
+- REWARD.md — проектирование reward + раздел v2
+
+Адаптеры: v1 Ур.3 и Ур.1 — внутри submit-*.zip (model/).
+v2-адаптер не включён (лежит на vm-shared:~/labs/grpo_hw/checkpoints_topics_v2/final).

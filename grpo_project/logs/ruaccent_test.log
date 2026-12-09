@@ -1,0 +1,4 @@
+Fetching 29 files:   0%|          | 0/29 [00:00<?, ?it/s]Fetching 29 files:  97%|█████████▋| 28/29 [00:20<00:00,  1.40it/s]Fetching 29 files: 100%|██████████| 29/29 [00:43<00:00,  1.49s/it]Fetching 29 files: 100%|██████████| 29/29 [00:43<00:00,  1.49s/it]
+medium_poetry FAIL TypeError("expected string or bytes-like object, got 'list'")
+Fetching 29 files:   0%|          | 0/29 [00:00<?, ?it/s]Fetching 29 files:  79%|███████▉  | 23/29 [00:00<00:00, 62.08it/s]Fetching 29 files:  97%|█████████▋| 28/29 [00:14<00:00,  1.89it/s]Fetching 29 files: 100%|██████████| 29/29 [00:25<00:00,  1.12it/s]Fetching 29 files: 100%|██████████| 29/29 [00:25<00:00,  1.12it/s]
+tiny2.1 FAIL TypeError("expected string or bytes-like object, got 'list'")

@@ -1,0 +1,2 @@
+{"call": 1, "n_comp": 16, "reward": 0.0837, "cov": 0.2321, "rhythm": 0.2211, "rhyme": 0.0479, "line_len": 0.2396, "diversity": 0.2958, "n_lines": 2.0625}
+{"call": 2, "n_comp": 16, "reward": 0.1912, "cov": 0.3781, "rhythm": 0.4341, "rhyme": 0.1187, "line_len": 0.3865, "diversity": 0.5584, "n_lines": 2.125}
