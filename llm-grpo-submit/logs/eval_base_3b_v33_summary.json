@@ -1,0 +1,22 @@
+{
+ "reward": 0.5917,
+ "topic": 0.8673,
+ "topic_e5": 0.9331,
+ "topic_lex": 0.8015,
+ "coh": 0.4704,
+ "meter": 0.4846,
+ "rhyme": 0.0597,
+ "rhyme_gated": 0.0382,
+ "sense": 0.6042,
+ "sense_raw": 0.5935,
+ "flu": 0.9138,
+ "div": 0.9679,
+ "fmt": 0.943,
+ "real": 0.9835,
+ "n_lines": 4.0196,
+ "n": 408,
+ "tag": "base_3b_v33",
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "adapter": null,
+ "minutes": 4.7
+}

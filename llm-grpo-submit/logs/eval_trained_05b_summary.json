@@ -1,0 +1,20 @@
+{
+ "reward": 0.7483,
+ "topic": 0.4733,
+ "topic_e5": 0.7856,
+ "topic_lex": 0.0049,
+ "coh": 0.7081,
+ "meter": 0.9964,
+ "rhyme": 0.9289,
+ "rhyme_gated": 0.927,
+ "flu": 0.7745,
+ "div": 0.24,
+ "fmt": 1.0,
+ "real": 1.0,
+ "n_lines": 4.0,
+ "n": 408,
+ "tag": "trained_05b",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "adapter": "ckpt_l3_05b/final",
+ "minutes": 11.1
+}

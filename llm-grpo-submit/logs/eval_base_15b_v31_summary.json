@@ -1,0 +1,20 @@
+{
+ "reward": 0.5857,
+ "topic": 0.746,
+ "topic_e5": 0.8743,
+ "topic_lex": 0.6176,
+ "coh": 0.4123,
+ "meter": 0.4496,
+ "rhyme": 0.0103,
+ "rhyme_gated": 0.0059,
+ "flu": 0.9512,
+ "div": 0.9904,
+ "fmt": 0.9043,
+ "real": 0.9836,
+ "n_lines": 4.9216,
+ "n": 408,
+ "tag": "base_15b_v31",
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "adapter": null,
+ "minutes": 6.2
+}

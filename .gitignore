@@ -6,3 +6,6 @@ __pycache__/
 # генерируются пайплайном (README, шаги 2–6)
 llm-on-chuvash/data/
 ~/
+
+# слишком большой для GitHub (>100MB)
+llm-grpo-submit.zip

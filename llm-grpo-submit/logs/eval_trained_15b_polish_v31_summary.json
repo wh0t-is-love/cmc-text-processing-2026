@@ -1,0 +1,20 @@
+{
+ "reward": 0.6789,
+ "topic": 0.8401,
+ "topic_e5": 0.9204,
+ "topic_lex": 0.7598,
+ "coh": 0.5054,
+ "meter": 0.5031,
+ "rhyme": 0.5909,
+ "rhyme_gated": 0.3862,
+ "flu": 0.9519,
+ "div": 0.948,
+ "fmt": 0.9183,
+ "real": 0.9303,
+ "n_lines": 4.6863,
+ "n": 408,
+ "tag": "trained_15b_polish_v31",
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "adapter": "ckpt_l3_15b_polish/final",
+ "minutes": 11.2
+}
