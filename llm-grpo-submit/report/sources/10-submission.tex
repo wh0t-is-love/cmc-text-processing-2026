@@ -2,31 +2,31 @@
 \label{sec:submission}
 
 \begin{itemize}
-    \item \texttt{code/} --- данные (\texttt{prep\_corpus},
+    \item \texttt{code/} - данные (\texttt{prep\_corpus},
           \texttt{make\_topics}), reward (с фиксами ruaccent и
           юнит-тестами), обучение (\texttt{train\_grpo}), оценка
           (\texttt{eval\_poems}), графики, ноутбук.
-    \item \texttt{data/} --- train/test темы (кластерный сплит), корпус
+    \item \texttt{data/} - train/test темы (кластерный сплит), корпус
           стихов и строф, калибровка reward.
-    \item \texttt{model/} --- LoRA-адаптер финальной модели v3.3 (153~МБ;
+    \item \texttt{model/} - LoRA-адаптер финальной модели v3.3 (153~МБ,
           база \texttt{Qwen/Qwen2.5-1.5B-Instruct} скачивается с
           HuggingFace).
-    \item \texttt{demo.ipynb} --- исполненный ноутбук: примеры на тестовых
+    \item \texttt{demo.ipynb} - исполненный ноутбук: примеры на тестовых
           темах, сравнение до/после, ячейка <<протестируй сам>> (впиши
           тему в \texttt{MY\_TOPICS}).
-    \item \texttt{logs/} --- истории обучения (reward, компоненты, энтропия,
+    \item \texttt{logs/} - истории обучения (reward, компоненты, энтропия,
           KL) и все eval-выборки (jsonl с каждым стихом и покомпонентным
           скором).
-    \item \texttt{plots/} --- кривые обучения всех прогонов.
-    \item \texttt{EXPERIMENTS.md} --- журнал всех конфигураций.
-    \item \texttt{REWARD.md} --- полное описание проектирования reward.
-    \item \texttt{REPORT.pdf} --- этот отчёт (исходники LaTeX --- в
+    \item \texttt{plots/} - кривые обучения всех прогонов.
+    \item \texttt{EXPERIMENTS.md} - журнал всех конфигураций.
+    \item \texttt{REWARD.md} - полное описание проектирования reward.
+    \item \texttt{REPORT.pdf} - этот отчёт (исходники LaTeX - в
           \texttt{report/}).
 \end{itemize}
 
 \subsection*{Воспроизведение}
 
-\texttt{sync.sh} (GPU, H100) $\rightarrow$ этап~1
-\texttt{train\_grpo.py} (700 шагов, reward v3) $\rightarrow$ этап~2 с
-весами v3.3 до шага 950 $\rightarrow$ \texttt{eval\_poems.py}
-$\rightarrow$ \texttt{plot\_metrics.py}. Подробности --- в README.md.
+\texttt{sync.sh} (GPU, H100) -> этап~1
+\texttt{train\_grpo.py} (700 шагов, reward v3) -> этап~2 с
+весами v3.3 до шага 950 -> \texttt{eval\_poems.py}
+-> \texttt{plot\_metrics.py}. Подробности - в README.md.
