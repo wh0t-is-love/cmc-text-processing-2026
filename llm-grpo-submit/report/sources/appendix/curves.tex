@@ -1,0 +1,160 @@
+\section{Кривые обучения}
+\label{app:curves}
+
+Каждому прогону соответствуют два графика: динамика обучения (reward, KL,
+энтропия) и покомпонентный reward. Конфигурации и выводы --- в матрице
+экспериментов (раздел~\ref{sec:experiments}), полный журнал --- в
+EXPERIMENTS.md.
+
+\subsection{l3\_15b\_v33\_polish --- финальная модель (этап 2, reward v3.3)}
+
+Продолжение адаптера l3\_15b\_v3 (шаги 701--950): усиленный метр (0.28) и
+LLM-судья (0.12). Итог: reward 0.643, рифма 0.488, смысл 0.548, метр 0.521.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_15b_v33_polish_training.png}
+    \caption{Динамика обучения финальной модели (l3\_15b\_v33\_polish): reward, KL, энтропия.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_15b_v33_polish_components.png}
+    \caption{Компоненты reward финальной модели (l3\_15b\_v33\_polish).}
+\end{figure}
+
+\subsection{l3\_15b\_v3 --- этап 1 (обучение формы, reward v3)}
+
+700 шагов, lr $3 \cdot 10^{-5}$, $\beta = 0.04$. Reward
+$0.47 \rightarrow 0.65$, рифма --- <<фазовый переход>> с 0.07 до 0.89 к
+шагу 700, энтропия $2.4 \rightarrow 1.2$ без коллапса.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_15b_v3_training.png}
+    \caption{Динамика обучения этапа 1 (l3\_15b\_v3).}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_15b_v3_components.png}
+    \caption{Компоненты reward этапа 1 (l3\_15b\_v3).}
+\end{figure}
+
+\subsection{l3\_15b\_v32 --- LLM-судья с нуля (early stop)}
+
+Судья в reward с первого шага подавляет ранний фазовый переход рифмы:
+rhyme 0.06 на шаге 514, обучение остановлено.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_15b_v32_training.png}
+    \caption{Динамика обучения l3\_15b\_v32.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_15b_v32_components.png}
+    \caption{Компоненты reward l3\_15b\_v32.}
+\end{figure}
+
+\subsection{l3\_15b\_polish --- продолжение с reward v3.1}
+
+Reward 0.679, рифмы разнообразнее, но модель переобучается на штрафы:
+<<бегит>>, англицизмы.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_15b_polish_training.png}
+    \caption{Динамика обучения l3\_15b\_polish.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_15b_polish_components.png}
+    \caption{Компоненты reward l3\_15b\_polish.}
+\end{figure}
+
+\subsection{l3\_15b\_main --- reward v2 (reward-хак)}
+
+Reward 0.753 (по v2), рифма 0.87 --- но рифма тавтологическая
+(<<звезд/звезд>>), что и потребовало перехода на v3.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_15b_main_training.png}
+    \caption{Динамика обучения l3\_15b\_main (reward v2).}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_15b_main_components.png}
+    \caption{Компоненты reward l3\_15b\_main (reward v2).}
+\end{figure}
+
+\subsection{l3\_3b\_v3 --- топический коллапс (агрессивный конфиг)}
+
+lr $10^{-4}$, $\beta = 0.02$. Идеальная форма (метр 0.99, рифма 0.97) при
+lex 0.005: модель игнорирует тему.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_3b_v3_training.png}
+    \caption{Динамика обучения l3\_3b\_v3: форма выучена, тема потеряна.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_3b_v3_components.png}
+    \caption{Компоненты reward l3\_3b\_v3.}
+\end{figure}
+
+\subsection{l3\_3b\_v32 --- умеренный конфиг с судьёй}
+
+lr $3 \cdot 10^{-5}$, $\beta = 0.04$, 600 шагов. Reward 0.640: тема 0.939,
+смысл 0.670, но рифма 0.189.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_3b_v32_training.png}
+    \caption{Динамика обучения l3\_3b\_v32.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_3b_v32_components.png}
+    \caption{Компоненты reward l3\_3b\_v32.}
+\end{figure}
+
+\subsection{l3\_3b\_v33\_form --- финальная фаза 3B}
+
+200 шагов продолжения с акцентом на форму.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_3b_v33_form_training.png}
+    \caption{Динамика обучения l3\_3b\_v33\_form.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_3b_v33_form_components.png}
+    \caption{Компоненты reward l3\_3b\_v33\_form.}
+\end{figure}
+
+\subsection{l3\_05b --- 0.5B, reward v2 (коллапс)}
+
+Reward 0.748 (по v2), метр 1.0 --- полный коллапс: <<грамматический салат>>
+без глаголов, lex 0.005, разнообразие 0.24.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_05b_training.png}
+    \caption{Динамика обучения l3\_05b (0.5B, reward v2).}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{l3_05b_components.png}
+    \caption{Компоненты reward l3\_05b (0.5B, reward v2).}
+\end{figure}

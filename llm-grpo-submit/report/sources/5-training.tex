@@ -1,0 +1,55 @@
+\section{Обучение}
+\label{sec:training}
+
+GRPO (TRL 1.18.2, loss=dapo), LoRA r=32 ($\alpha=64$) на все проекции и MLP,
+bf16. Обучение шло на двух инстансах Qwarium (H100-80GB, регион ix-m5-sm11,
+тенант perimeter). Ключевые гиперпараметры --- в таблице~\ref{tab:hp}.
+
+\begin{table}[!htb]
+    \centering
+    \small
+    \caption{Гиперпараметры обучения}
+    \label{tab:hp}
+    \begin{tabular}{lc}
+        \hline
+        параметр & значение \\
+        \hline
+        алгоритм & GRPO (TRL 1.18.2, loss=dapo) \\
+        адаптер & LoRA r=32, $\alpha=64$, все проекции и MLP \\
+        точность & bf16 \\
+        num\_generations & 16 \\
+        generation\_batch & 128 (8 тем/шаг, 128 completions/шаг) \\
+        learning rate & $3 \cdot 10^{-5}$ (constant $+$ warmup) \\
+        KL ($\beta$) & 0.04 к базовой модели \\
+        temperature & 1.0 \\
+        max\_completion & 128 токенов \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Промпт единый для обучения, eval и ноутбука: системная инструкция с
+требованиями (4--8 строк, размер, рифмовка AABB/ABAB) и один эталонный
+пример (ямб, AABB), затем строка <<Тема: <<...>>>>.
+
+\subsection{Этап 1: обучение формы (\texttt{l3\_15b\_v3}, 700 шагов)}
+
+700 шагов, примерно 90 тысяч генераций. Reward: 0.47 $\rightarrow$ 0.65.
+Рифма держится около 0.07 первые 400 шагов, затем происходит <<фазовый
+переход>> --- 0.89 к шагу 700. Метр: 0.45 $\rightarrow$ 0.54. Энтропия:
+2.4 $\rightarrow$ 1.2 (без коллапса). KL: 0 $\rightarrow$ 0.8.
+
+\subsection{Этап 2: polish (\texttt{l3\_15b\_v33\_polish}, шаги 701--950)}
+
+Продолжение того же адаптера с reward v3.3: метр 0.28, осмысленность 0.12,
+lr $2 \cdot 10^{-5}$, $\beta = 0.04$. Это не пере-обучение с нуля, а вторая
+фаза: рифма уже выучена, RL начинает оптимизировать смысл и регулярность
+ритма. Результат на held-out: sense 0.407 $\rightarrow$ 0.548, rhyme
+0.421 $\rightarrow$ 0.488, reward 0.621 $\rightarrow$ 0.643; цена ---
+real 0.996 $\rightarrow$ 0.953 и fmt 0.992 $\rightarrow$ 0.943. Кривые
+обучения --- в приложении~\ref{app:curves}.
+
+\subsection{Инфраструктура}
+
+Два параллельных инстанса Qwarium (H100). Reward на CPU-части (ruaccent)
+ускорен патчем однопоточных ONNX-сессий и кэшем строк: 152 с/батч
+$\rightarrow$ 2.5 с/батч на 128 генераций.

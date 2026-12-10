@@ -1,0 +1,99 @@
+\documentclass[12pt]{article}
+
+% Языки и кодировки
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+
+% Шрифты и типографика
+\usepackage{mathtext} % кириллические буквы в формулах
+\usepackage{indentfirst}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb}
+
+% Оформление документа
+\usepackage[
+    left=3cm,
+    right=1.5cm,
+    top=2cm,
+    bottom=2cm,
+    bindingoffset=0cm
+]{geometry}
+\linespread{1.5}
+
+% Гиперссылки
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue,
+    pdftitle={Обучение языковой модели писать стихотворения на заданную тему методом GRPO},
+    pdfauthor={Лапиков Владислав Андреевич},
+    pdfpagemode=UseOutlines
+}
+
+% Иллюстрации и таблицы
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{longtable}
+\graphicspath{{../plots/}{pic/}}
+
+% Цитирование и библиография
+\usepackage{csquotes}
+\usepackage[
+  backend=biber,
+  style=ext-numeric,
+  maxnames=99,
+  sorting=none
+]{biblatex}
+\addbibresource{bibliography.bib}
+
+% Нумерация рисунков/таблиц по разделам
+\usepackage{chngcntr}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+
+\begin{document}
+
+\input{sources/0-title-page}
+
+\newpage
+
+\input{sources/1-abstract}
+
+\newpage
+
+\tableofcontents
+
+\newpage
+
+\input{sources/2-introduction}
+
+\input{sources/3-data}
+
+\input{sources/4-reward}
+
+\input{sources/5-training}
+
+\input{sources/6-results}
+
+\input{sources/7-experiments}
+
+\input{sources/8-problems}
+
+\input{sources/9-limitations}
+
+\input{sources/10-submission}
+
+\phantomsection
+\addcontentsline{toc}{section}{Список литературы}
+\printbibliography
+
+\appendix
+
+\input{sources/appendix/curves}
+
+\end{document}

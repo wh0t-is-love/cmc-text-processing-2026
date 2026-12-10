@@ -9,3 +9,16 @@ llm-on-chuvash/data/
 
 # слишком большой для GitHub (>100MB)
 llm-grpo-submit.zip
+
+# артефакты сборки LaTeX-отчёта
+llm-grpo-submit/report/main.pdf
+llm-grpo-submit/report/*.aux
+llm-grpo-submit/report/*.bbl
+llm-grpo-submit/report/*.bcf
+llm-grpo-submit/report/*.fls
+llm-grpo-submit/report/*.fdb_latexmk
+llm-grpo-submit/report/*.log
+llm-grpo-submit/report/*.out
+llm-grpo-submit/report/*.run.xml
+llm-grpo-submit/report/*.toc
+llm-grpo-submit/report/*.blg
