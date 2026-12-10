@@ -1,0 +1,10 @@
+{
+ "ppl_q25": 3.5753,
+ "ppl_q50": 3.8193,
+ "ppl_q90": 4.3113,
+ "contrast_k": 9.0,
+ "n_quats": 8239,
+ "n_sample": 400,
+ "judge_lo": 0.2,
+ "judge_hi": 0.85
+}

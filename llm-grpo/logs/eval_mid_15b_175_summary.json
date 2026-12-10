@@ -1,0 +1,20 @@
+{
+ "reward": 0.6692,
+ "topic": 0.9126,
+ "topic_e5": 0.9627,
+ "topic_lex": 0.8375,
+ "coh": 0.4829,
+ "meter": 0.5105,
+ "rhyme": 0.0938,
+ "rhyme_gated": 0.061,
+ "flu": 0.9793,
+ "div": 0.9913,
+ "fmt": 0.9971,
+ "real": 0.9853,
+ "n_lines": 4.0,
+ "n": 80,
+ "tag": "mid_15b_175",
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "adapter": "ckpt_l3_main/checkpoint-175",
+ "minutes": 4.1
+}
