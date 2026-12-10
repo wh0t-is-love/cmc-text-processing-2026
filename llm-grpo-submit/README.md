@@ -45,8 +45,10 @@ PYTHONPATH=code ./venv/bin/python code/eval_poems.py --model Qwen/Qwen2.5-1.5B-I
 PYTHONPATH=code ./venv/bin/python code/plot_metrics.py l3_15b_v33_polish
 ```
 
-Локально ноутбук: открыть `notebooks/demo.ipynb`, положить `model/` рядом,
-`pip install -r requirements.txt` (torch, transformers, peft, trl, nbformat).
+Локально ноутбук: `pip install -r requirements.txt` (torch, transformers,
+peft, trl, nbformat), затем открыть `notebooks/demo.ipynb`. Пути к весам
+настраиваются сами: база скачивается с HuggingFace, LoRA-адаптер - из `model/`,
+запускать можно как из `llm-grpo-submit/`, так и из `notebooks/`.
 
 ## Структура
 
