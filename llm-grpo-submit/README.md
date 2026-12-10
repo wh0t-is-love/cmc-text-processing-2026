@@ -9,11 +9,11 @@
   reward-эксплойтов и коллапсов).
 - **REWARD.md** — проектирование функции вознаграждения (8 компонент,
   калибровка, юнит-тесты).
-- **notebooks/demo.ipynb** — исполненная демонстрация + ячейка «постреляй
+- **demo.ipynb** — исполненная демонстрация + ячейка «протестируй
   сам» (впиши тему в `MY_TOPICS` и перезапусти).
 - **model/** — LoRA-адаптер финальной модели. База: `Qwen/Qwen2.5-1.5B-Instruct`
   (качается с HuggingFace автоматически).
-- **experiments/EXPERIMENTS.md** — журнал всех прогонов (2×H100 Qwarium).
+- **EXPERIMENTS.md** — журнал всех прогонов (2×H100 Qwarium).
 - **plots/** — кривые обучения; **logs/** — истории и eval-выборки.
 
 ## Запуск
@@ -46,9 +46,10 @@ PYTHONPATH=code ./venv/bin/python code/plot_metrics.py l3_15b_v33_polish
 ```
 
 Локально ноутбук: `pip install -r requirements.txt` (torch, transformers,
-peft, trl, nbformat), затем открыть `notebooks/demo.ipynb`. Пути к весам
-настраиваются сами: база скачивается с HuggingFace, LoRA-адаптер - из `model/`,
-запускать можно как из `llm-grpo-submit/`, так и из `notebooks/`.
+peft, trl, nbformat), затем открыть `demo.ipynb` из корня `llm-grpo-submit/`.
+Пути к весам настраиваются сами: база скачивается с HuggingFace, LoRA-адаптер -
+из `model/` рядом с ноутбуком. Устройство выбирается автоматически: cuda, mps
+(Apple Silicon) или cpu.
 
 ## Структура
 
@@ -56,10 +57,10 @@ peft, trl, nbformat), затем открыть `notebooks/demo.ipynb`. Пути
 code/            # весь код (данные, reward, обучение, оценка, графики)
 data/            # темы (train/test), корпус, калибровка
 model/           # LoRA-адаптер финальной модели
-notebooks/       # исполненный demo-ноутбук
 logs/            # истории обучения + eval jsonl + summaries
 plots/           # кривые обучения всех прогонов
-experiments/     # журнал экспериментов
+demo.ipynb       # исполненный demo-ноутбук
+EXPERIMENTS.md   # журнал экспериментов
 REPORT.md        # полный отчёт
 REWARD.md        # проектирование reward
 ```
