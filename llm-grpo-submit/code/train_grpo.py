@@ -5,7 +5,7 @@ GPU-конфигурация (H100 80GB): bf16, LoRA (по умолчанию) �
 батч из completions с группой GRPO num_generations, KL к базовой модели,
 полное логирование компонент reward + метрик тренера в jsonl.
 
-Запуск (на qwarium):
+Запуск (на GPU-кластере):
   PYTHONPATH=code nohup ./venv/bin/python -I code/train_grpo.py \
       --model Qwen/Qwen2.5-1.5B-Instruct --out ckpt_l3_main \
       > logs/train_main.log 2>&1 &

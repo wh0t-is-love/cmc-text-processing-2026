@@ -13,16 +13,16 @@
   сам» (впиши тему в `MY_TOPICS` и перезапусти).
 - **model/** — LoRA-адаптер финальной модели. База: `Qwen/Qwen2.5-1.5B-Instruct`
   (качается с HuggingFace автоматически).
-- **EXPERIMENTS.md** — журнал всех прогонов (2×H100 Qwarium).
+- **EXPERIMENTS.md** — журнал всех прогонов (2×H100 GPU-кластер).
 - **plots/** — кривые обучения; **logs/** — истории и eval-выборки.
 
 ## Запуск
 
 Окружение: python 3.12, torch, transformers, trl>=1.18, peft, datasets,
-pymorphy3, ruaccent, scikit-learn, nbformat. На Qwarium (H100):
+pymorphy3, ruaccent, scikit-learn, nbformat. На GPU-кластер (H100):
 
 ```bash
-./sync.sh                      # залить код на qwarium
+./sync.sh                      # залить код на GPU-кластер
 # данные (один раз):
 PYTHONPATH=code ./venv/bin/python code/prep_corpus.py corpus/russianPoetryWithTheme.csv data
 PYTHONPATH=code ./venv/bin/python code/make_topics.py data
